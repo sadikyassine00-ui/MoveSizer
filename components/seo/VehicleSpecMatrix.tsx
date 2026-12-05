@@ -112,8 +112,12 @@ export default function VehicleSpecMatrix({
       metric: 'Door Opening (Choke Point)',
       shortMetric: 'Door Choke Point',
       icon: DoorClosed,
-      clearance: `${dims.doorRollupWidthInches}"W × ${dims.doorRollupHeightInches}"H`,
-      clearanceSubtext: 'Roll-Up Clearance',
+      clearance:
+        dims.doorRollupWidthInches > 0 && dims.doorRollupHeightInches > 0
+          ? `${dims.doorRollupWidthInches}"W × ${dims.doorRollupHeightInches}"H`
+          : 'Not published by carrier',
+      clearanceSubtext:
+        dims.doorRollupWidthInches > 0 ? 'Roll-Up Clearance' : 'Verify at pickup location',
       whatActuallyFits:
         'Entry threshold for standard double-door refrigerators, tall armoires & vertical sofas',
       badge: {
@@ -141,7 +145,10 @@ export default function VehicleSpecMatrix({
       metric: 'Deck Height (Step-In)',
       shortMetric: 'Deck Height',
       icon: Footprints,
-      clearance: `${dims.deckHeightInches}" (${Math.round((dims.deckHeightInches / 12) * 10) / 10}')`,
+      clearance:
+        dims.deckHeightInches > 0
+          ? `${dims.deckHeightInches}" (${Math.round((dims.deckHeightInches / 12) * 10) / 10}')`
+          : 'Not published by carrier',
       whatActuallyFits:
         dims.deckHeightInches <= 30
           ? 'Low-deck lowered frame minimizes ramp incline angle for easy walk-in loading'

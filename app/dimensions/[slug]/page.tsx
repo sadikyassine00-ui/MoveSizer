@@ -6,16 +6,18 @@ import {
   getAllDimensionSlugs,
 } from '@/lib/seo/dimensions';
 import { TRUCKS } from '@/lib/constants/trucks';
-import ProgrammaticVisualizer from '@/components/visualizer/ProgrammaticVisualizer';
+import LazyVisualizer from '@/components/visualizer/LazyVisualizer';
 import { UsableSpecsCallout } from '@/components/truck/UsableSpecsCallout';
 import { generateFaqSchema } from '@/lib/schema/faqSchema';
 import {
   TrademarkDisclaimerBanner,
   MovingLaborBookingBox,
   RentalSavingsBanner,
-  DynamicBoxKitCard,
+  SupplyCtaCard,
 } from '@/components/cro';
-import { StructuredData, VehicleSpecMatrix } from '@/components/seo';
+import { StructuredData, VehicleSpecMatrix, TrackedPlannerLink } from '@/components/seo';
+import { brandDimensionsMeta, genericDimensionsMeta } from '@/lib/seo/titles';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
   Truck,
   ArrowRight,
@@ -43,13 +45,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const spec = getDimensionSpec(slug);
-  const baseUrl = 'https://trucksizer.com';
 
   if (!spec) {
     return {
       title: 'Truck Dimensions & Specs Guide | TruckSizer',
     };
   }
+
+  const brandLabelMap: Record<string, string> = {
+    'u-haul': 'U-Haul',
+    penske: 'Penske',
+    budget: 'Budget',
+  };
 
   const truckSizeMap: Record<string, string> = {
     'box-truck': 'Box Truck',
@@ -59,43 +66,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     '16ft-truck': '16ft',
     '20ft-truck': '20ft',
     '26ft-truck': '26ft',
-    '10ft-uhaul-specs': '10ft U-Haul',
-    '15ft-uhaul-specs': '15ft U-Haul',
-    '20ft-uhaul-specs': '20ft U-Haul',
-    '26ft-uhaul-specs': '26ft U-Haul',
+    '10ft-uhaul-specs': "10'",
+    '15ft-uhaul-specs': "15'",
+    '20ft-uhaul-specs': "20'",
+    '26ft-uhaul-specs': "26'",
+    '12ft-penske-specs': "12'",
+    '16ft-penske-specs': "16'",
+    '12ft-budget-specs': "12'",
+    '16ft-budget-specs': "16'",
   };
 
-  const sizeLabel =
-    truckSizeMap[slug] ||
-    (spec.isBrandFlanking
-      ? `${spec.dimensions.lengthFeet} U-Haul`
-      : `${spec.dimensions.lengthFeet}`);
+  const sizeLabel = truckSizeMap[slug] || spec.dimensions.lengthFeet;
+  const brandName = spec.brand ? brandLabelMap[spec.brand] : undefined;
 
-  // High-CTR Title Pattern: [Size] Box Truck Dimensions: Inside Usable Space & Cu Ft Guide
-  let title = `${sizeLabel} Box Truck Dimensions: Inside Usable Space & Cu Ft Guide`;
-  if (title.length > 59) {
-    title = `${sizeLabel} Box Truck Dimensions: Inside Usable Space & Cu Ft`;
-  }
-  if (title.length > 59) {
-    title = `${sizeLabel} Truck Dimensions: Inside Usable Space & Cu Ft`;
-  }
-  if (title.length > 59) {
-    title = `${sizeLabel} Dimensions: Inside Usable Space & Cu Ft`;
-  }
-  if (title.length > 59) {
-    title = `${sizeLabel} Dimensions: Inside Usable Space`;
-  }
+  const { title, description } =
+    spec.isBrandFlanking && brandName
+      ? brandDimensionsMeta(brandName, sizeLabel, spec.recommendedInventory.dwellingLabel)
+      : genericDimensionsMeta(sizeLabel);
 
-  // High-CTR Description Pattern: Real interior dimensions for [Size] moving trucks. See exact floor deck length, width between wheel wells, Mom's Attic specs, and doorway clearance.
-  let description = `Real interior dimensions for ${sizeLabel} moving trucks. See exact floor deck length, width between wheel wells, Mom's Attic specs, and doorway clearance.`;
-  if (description.length > 154) {
-    description = `Real interior dimensions for ${sizeLabel} trucks. See exact floor deck length, width between wheel wells, Mom's Attic specs, and doorway clearance.`;
-  }
-  if (description.length > 154) {
-    description = `Real interior dimensions for ${sizeLabel}. See exact floor deck length, width between wheel wells, Mom's Attic specs, and doorway clearance.`;
-  }
-
-  const canonicalUrl = `${baseUrl}/dimensions/${spec.canonicalSlug}`;
+  const canonicalUrl = absoluteUrl(`/dimensions/${spec.canonicalSlug}`);
 
   return {
     title,
@@ -121,7 +110,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DimensionPage({ params }: Props) {
   const { slug } = await params;
   const spec = getDimensionSpec(slug);
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://trucksizer.com').replace(/\/$/, '');
+  const baseUrl = SITE_URL;
 
   if (!spec) {
     notFound();
@@ -142,6 +131,10 @@ export default async function DimensionPage({ params }: Props) {
     '15ft-uhaul-specs': "U-Haul 15'",
     '20ft-uhaul-specs': "U-Haul 20'",
     '26ft-uhaul-specs': "U-Haul 26'",
+    '12ft-penske-specs': "Penske 12'",
+    '16ft-penske-specs': "Penske 16'",
+    '12ft-budget-specs': "Budget 12'",
+    '16ft-budget-specs': "Budget 16'",
   };
 
   const truckSizeName = truckSizeMap[slug] || `${dims.lengthFeet} Box Truck`;
@@ -243,13 +236,15 @@ export default async function DimensionPage({ params }: Props) {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <Link
+              <TrackedPlannerLink
                 href={`/?truck=${spec.truckId}&preset=${spec.targetDwelling}`}
+                placement="dimensions-hero"
+                truckId={spec.truckId}
                 className="px-4 py-2 rounded-lg bg-[#FF5500] hover:bg-[#E04B00] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-lg shadow-[#FF5500]/20"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Pack In 2.5D Tool</span>
-              </Link>
+              </TrackedPlannerLink>
             </div>
           </div>
         </div>
@@ -271,22 +266,29 @@ export default async function DimensionPage({ params }: Props) {
             weightRating: '500 lbs max',
           }}
           doorClearance={{
-            width: `${dims.doorRollupWidthInches}″`,
-            height: `${dims.doorRollupHeightInches}″`,
+            width: dims.doorRollupWidthInches > 0 ? `${dims.doorRollupWidthInches}″` : 'Not published',
+            height: dims.doorRollupHeightInches > 0 ? `${dims.doorRollupHeightInches}″` : 'Not published',
           }}
           usableCuFt={dims.usableVolumeCuFt}
           grossCuFt={dims.grossVolumeCuFt}
         />
 
-        {/* Tier 1: Above-the-Fold Specs Data Matrix (High-Converting Real-World Fit Cheat Sheet) */}
+        {/* Above-the-Fold Supply & Tie-Down CTA */}
+        <SupplyCtaCard
+          context="truck"
+          placement="dimensions-top"
+          heading={`Packing a ${truckSizeName} Truck?`}
+        />
+
+        {/* Specs Data Matrix (High-Converting Real-World Fit Cheat Sheet) */}
         <VehicleSpecMatrix spec={spec} />
 
-        {/* Competitor Rental Arbitrage Banner on U-Haul Pages */}
+        {/* Competitor Rental Arbitrage Banner on Brand-Flanking Pages */}
         {spec.isBrandFlanking && (
           <RentalSavingsBanner truckSize={spec.primaryKeyword} />
         )}
 
-        {/* Tier 2: Embedded Props-Driven 2.5D Canvas Component */}
+        {/* Lazy-Loaded 2.5D Canvas Component */}
         <section aria-labelledby="visualizer-heading" className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 id="visualizer-heading" className="text-lg font-bold text-white flex items-center gap-2">
@@ -299,7 +301,7 @@ export default async function DimensionPage({ params }: Props) {
             </div>
           </div>
 
-          <ProgrammaticVisualizer
+          <LazyVisualizer
             truckId={spec.truckId}
             presetId={spec.targetDwelling}
             badgeLabel={spec.visualHook}
@@ -308,12 +310,6 @@ export default async function DimensionPage({ params }: Props) {
 
         {/* CRO Monetization Layer: Hourly Moving Labor Booking Box */}
         <MovingLaborBookingBox truckLabel={`${dims.lengthFeet} moving truck`} />
-
-        {/* CRO Monetization Layer: Dynamic Box Kit Shopping Card */}
-        <DynamicBoxKitCard
-          boxCountTotal={spec.recommendedInventory.boxCountTotal}
-          dwellingLabel={spec.recommendedInventory.dwellingLabel}
-        />
 
         {/* Tier 4: In-Content Multi-Brand Fleet Comparison Table */}
         <section aria-labelledby="fleet-comparison-heading" className="space-y-4 pt-4 border-t border-[#1F242F]">

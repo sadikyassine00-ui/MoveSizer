@@ -14,6 +14,7 @@ import {
   DynamicBoxKitCard,
 } from '@/components/cro';
 import StructuredData from '@/components/seo/StructuredData';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
   Scale,
   CheckCircle2,
@@ -42,7 +43,6 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const spec = getComparisonSpec(slug);
-  const baseUrl = 'https://trucksizer.com';
 
   if (!spec) {
     return {
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description = `Compare ${pair.a} vs ${pair.b}. Visual interior dimensions, volume differences, and which size fits your move.`;
   }
 
-  const canonicalUrl = `${baseUrl}/compare/${spec.canonicalSlug}`;
+  const canonicalUrl = absoluteUrl(`/compare/${spec.canonicalSlug}`);
 
   return {
     title,
@@ -109,7 +109,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ComparisonPage({ params }: Props) {
   const { slug } = await params;
   const spec = getComparisonSpec(slug);
-  const baseUrl = 'https://trucksizer.com';
+  const baseUrl = SITE_URL;
 
   if (!spec) {
     notFound();

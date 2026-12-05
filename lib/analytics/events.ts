@@ -18,7 +18,9 @@ export type FunnelEvent =
   | 'box_kit_amazon_clicked'
   | 'canvas_interacted'
   | 'labor_cta_clicked'
-  | 'box_kit_clicked';
+  | 'box_kit_clicked'
+  | 'supply_cta_clicked'
+  | 'planner_cta_clicked';
 
 export interface EventPayloads {
   preset_selected: {
@@ -103,6 +105,14 @@ export interface EventPayloads {
   box_kit_amazon_clicked: {
     total_boxes: number;
     dwelling: string;
+  };
+  supply_cta_clicked: {
+    placement: string;
+    supply: string;
+  };
+  planner_cta_clicked: {
+    placement: string;
+    truck_id?: string;
   };
 }
 
@@ -334,4 +344,12 @@ export function trackQuoteFormSubmitted(
     origin_zip: originZip,
     destination_zip: destinationZip,
   });
+}
+
+export function trackSupplyCtaClicked(placement: string, supply: string) {
+  trackEvent('supply_cta_clicked', { placement, supply });
+}
+
+export function trackPlannerCtaClicked(placement: string, truckId?: string) {
+  trackEvent('planner_cta_clicked', { placement, truck_id: truckId });
 }

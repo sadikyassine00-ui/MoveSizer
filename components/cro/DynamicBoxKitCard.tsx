@@ -30,6 +30,11 @@ export default function DynamicBoxKitCard({
   const wardrobe = boxBreakdown?.wardrobe ?? Math.max(2, Math.round(boxCountTotal * 0.1));
   const exactPieces = small + medium + large + wardrobe;
 
+  const amazonTag = process.env.NEXT_PUBLIC_AMAZON_TAG?.trim();
+  const amazonSearchUrl = `https://www.amazon.com/s?k=moving+box+kit+${exactPieces}+piece+heavy+duty+wardrobe${
+    amazonTag ? `&tag=${encodeURIComponent(amazonTag)}` : ''
+  }`;
+
   const handleAmazonClick = () => {
     trackBoxKitClicked({
       calculated_box_count: exactPieces,
@@ -38,8 +43,6 @@ export default function DynamicBoxKitCard({
       total_boxes: exactPieces,
       dwelling: dwellingLabel,
     });
-    const amazonSearchUrl = `https://www.amazon.com/s?k=moving+box+kit+${exactPieces}+piece+heavy+duty+wardrobe&tag=trucksizer-20`;
-    window.open(amazonSearchUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -65,14 +68,16 @@ export default function DynamicBoxKitCard({
           </div>
         </div>
 
-        <button
-          type="button"
+        <a
+          href={amazonSearchUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
           onClick={handleAmazonClick}
           className="px-4 py-2.5 rounded-lg bg-[#FF9900] hover:bg-[#E68A00] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition-all shadow-md shadow-[#FF9900]/20"
         >
           <span>Get Kit on Amazon</span>
           <ExternalLink className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
 
       <div className="mt-4 pt-3 border-t border-[#1F242F] grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">

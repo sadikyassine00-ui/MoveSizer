@@ -23,7 +23,7 @@ describe('IndexNow Protocol Engine', () => {
 
   it('gathers all programmatic and static URLs (including Clusters A, B, C, D)', () => {
     const urls = getAllSiteUrls('https://www.trucksizer.com');
-    expect(urls.length).toBe(38);
+    expect(urls.length).toBe(42);
 
     // Static pages
     expect(urls).toContain('https://www.trucksizer.com');

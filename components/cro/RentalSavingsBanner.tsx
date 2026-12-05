@@ -46,7 +46,7 @@ export default function RentalSavingsBanner({
           <a
             href="https://www.budgettruck.com/?ref=trucksizer"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             onClick={() => handleClick('Budget')}
             className="px-3 py-1.5 rounded-lg bg-[#181B22] hover:bg-[#202530] border border-[#2E3545] text-xs font-semibold text-white flex items-center gap-1 transition-colors"
           >
@@ -56,7 +56,7 @@ export default function RentalSavingsBanner({
           <a
             href="https://www.pensketruckrental.com/?ref=trucksizer"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             onClick={() => handleClick('Penske')}
             className="px-3.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#0EA271] text-black text-xs font-bold flex items-center gap-1 transition-all shadow-md shadow-[#10B981]/20"
           >

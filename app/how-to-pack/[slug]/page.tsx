@@ -5,9 +5,10 @@ import {
   getHowToPackGuide,
   getAllHowToPackSlugs,
 } from '@/lib/seo/howToPack';
-import ProgrammaticVisualizer from '@/components/visualizer/ProgrammaticVisualizer';
+import LazyVisualizer from '@/components/visualizer/LazyVisualizer';
 import { MovingLaborBookingBox, DynamicBoxKitCard } from '@/components/cro';
 import StructuredData from '@/components/seo/StructuredData';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
   Layers,
   CheckCircle2,
@@ -33,7 +34,6 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = getHowToPackGuide(slug);
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
 
   if (!guide) {
     return {
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const canonicalUrl = `${baseUrl}/how-to-pack/${guide.canonicalSlug}`;
+  const canonicalUrl = absoluteUrl(`/how-to-pack/${guide.canonicalSlug}`);
 
   return {
     title: guide.title,
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HowToPackPage({ params }: Props) {
   const { slug } = await params;
   const guide = getHowToPackGuide(slug);
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
+  const baseUrl = SITE_URL;
 
   if (!guide) {
     notFound();
@@ -185,7 +185,7 @@ export default async function HowToPackPage({ params }: Props) {
             </span>
           </div>
 
-          <ProgrammaticVisualizer
+          <LazyVisualizer
             truckId={guide.defaultTruckId}
             presetId={guide.defaultPresetId}
             badgeLabel="Sequential 4-Phase Model"

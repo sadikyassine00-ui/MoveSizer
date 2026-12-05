@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, FileCheck } from 'lucide-react';
-
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
+import { absoluteUrl } from '@/lib/siteUrl';
 
 export const metadata: Metadata = {
   title: 'Terms of Service | TruckSizer',
   description: 'Terms and Conditions for using the TruckSizer volumetric moving calculator.',
   alternates: {
-    canonical: `${baseUrl}/terms`,
+    canonical: absoluteUrl('/terms'),
   },
   openGraph: {
     title: 'Terms of Service | TruckSizer',
     description: 'Terms and Conditions for using the TruckSizer volumetric moving calculator.',
-    url: `${baseUrl}/terms`,
+    url: absoluteUrl('/terms'),
     type: 'website',
     siteName: 'TruckSizer',
   },

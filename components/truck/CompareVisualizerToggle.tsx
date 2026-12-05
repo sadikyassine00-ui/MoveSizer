@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ComparisonVehicle } from '@/lib/data/truckComparisons';
-import ProgrammaticVisualizer from '@/components/visualizer/ProgrammaticVisualizer';
+import LazyVisualizer from '@/components/visualizer/LazyVisualizer';
 import { Sparkles, Truck, ArrowUpRight, Scale } from 'lucide-react';
 
 interface CompareVisualizerToggleProps {
@@ -66,7 +66,7 @@ export function CompareVisualizerToggle({
       </div>
 
       {/* 2.5D Visualizer Container */}
-      <ProgrammaticVisualizer
+      <LazyVisualizer
         truckId={activeVehicle.truckId}
         presetId={activeVehicle.defaultPreset}
         badgeLabel={`Loaded: ${activeVehicle.name} (${activeVehicle.idealDwelling})`}

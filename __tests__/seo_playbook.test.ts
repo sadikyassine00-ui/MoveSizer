@@ -136,17 +136,17 @@ describe('SEO Playbook v4.0 - Data Manifest & Programmatic Engine', () => {
       const urls = siteUrls.map((entry) => entry.url);
 
       // Check Cluster A & B
-      expect(urls).toContain('https://www.trucksizer.com/dimensions/box-truck');
-      expect(urls).toContain('https://www.trucksizer.com/dimensions/15ft-truck');
-      expect(urls).toContain('https://www.trucksizer.com/dimensions/15ft-uhaul-specs');
+      expect(urls).toContain('https://trucksizer.com/dimensions/box-truck');
+      expect(urls).toContain('https://trucksizer.com/dimensions/15ft-truck');
+      expect(urls).toContain('https://trucksizer.com/dimensions/15ft-uhaul-specs');
 
       // Check Cluster C
-      expect(urls).toContain('https://www.trucksizer.com/how-to-pack/moving-truck');
-      expect(urls).toContain('https://www.trucksizer.com/how-to-pack/furniture-loading');
+      expect(urls).toContain('https://trucksizer.com/how-to-pack/moving-truck');
+      expect(urls).toContain('https://trucksizer.com/how-to-pack/furniture-loading');
 
       // Check Cluster D
-      expect(urls).toContain('https://www.trucksizer.com/compare/10ft-vs-15ft');
-      expect(urls).toContain('https://www.trucksizer.com/compare/15ft-truck-brands');
+      expect(urls).toContain('https://trucksizer.com/compare/10ft-vs-15ft');
+      expect(urls).toContain('https://trucksizer.com/compare/15ft-truck-brands');
 
       // Verify high priority for programmatic pillar routes
       const boxTruckEntry = siteUrls.find((e) => e.url.endsWith('/dimensions/box-truck'));

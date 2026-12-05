@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Shield } from 'lucide-react';
-
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
+import { absoluteUrl } from '@/lib/siteUrl';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | TruckSizer',
   description: 'Privacy Policy and CPL lead data handling standards for TruckSizer users.',
   alternates: {
-    canonical: `${baseUrl}/privacy`,
+    canonical: absoluteUrl('/privacy'),
   },
   openGraph: {
     title: 'Privacy Policy | TruckSizer',
     description: 'Privacy Policy and CPL lead data handling standards for TruckSizer users.',
-    url: `${baseUrl}/privacy`,
+    url: absoluteUrl('/privacy'),
     type: 'website',
     siteName: 'TruckSizer',
   },

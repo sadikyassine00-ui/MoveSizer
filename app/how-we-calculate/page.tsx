@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Calculator, ShieldCheck, Layers, Truck } from 'lucide-react';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
+const baseUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'How We Calculate Moving Truck Volume & Fit | TruckSizer',
   description:
     'Engineering methodology behind TruckSizer volumetric calculations, box density multipliers, and 18% real-world packing inefficiency buffers.',
   alternates: {
-    canonical: `${baseUrl}/how-we-calculate`,
+    canonical: absoluteUrl('/how-we-calculate'),
   },
   openGraph: {
     title: 'How We Calculate Moving Truck Volume & Fit | TruckSizer',
     description:
       'Engineering methodology behind TruckSizer volumetric calculations, box density multipliers, and 18% real-world packing inefficiency buffers.',
-    url: `${baseUrl}/how-we-calculate`,
+    url: absoluteUrl('/how-we-calculate'),
     type: 'article',
     siteName: 'TruckSizer',
   },

@@ -2,38 +2,29 @@ import { DWELLING_SLUG_MAP } from '@/lib/constants/presets';
 import { getCanonicalDimensionSlugs } from '@/lib/seo/dimensions';
 import { getAllHowToPackSlugs } from '@/lib/seo/howToPack';
 import { getCanonicalComparisonSlugs } from '@/lib/seo/comparisons';
+import { KNOWN_FIT_SLUGS } from '@/lib/seo/fitSlugs';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export const DEFAULT_INDEXNOW_KEY = '7d5b128532f64ab896e30bca238a8e52';
 
-export const KNOWN_FIT_SLUGS = [
-  'king-mattress-in-10ft-truck',
-  'queen-bed-in-10ft-truck',
-  'sectional-sofa-in-15ft-truck',
-  '3-seat-sofa-in-10ft-truck',
-  'dining-table-in-10ft-truck',
-  'dresser-in-10ft-truck',
-  'wardrobe-box-in-10ft-truck',
-  'king-mattress-in-15ft-truck',
-  'queen-bed-in-15ft-truck',
-  'sofa-in-20ft-truck',
-];
+export { KNOWN_FIT_SLUGS };
 
 export function getIndexNowKey(): string {
   return process.env.INDEXNOW_KEY || DEFAULT_INDEXNOW_KEY;
 }
 
 export function getIndexNowHost(baseUrl?: string): string {
-  const urlStr = baseUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com';
+  const urlStr = baseUrl || SITE_URL;
   try {
     const parsed = new URL(urlStr);
     return parsed.hostname;
   } catch {
-    return 'www.trucksizer.com';
+    return 'trucksizer.com';
   }
 }
 
 export function getAllSiteUrls(baseUrl?: string): string[] {
-  const siteUrl = (baseUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
+  const siteUrl = (baseUrl || SITE_URL).replace(/\/$/, '');
 
   const staticUrls = [
     siteUrl,

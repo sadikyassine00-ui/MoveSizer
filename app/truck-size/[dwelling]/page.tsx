@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getDwellingConfig, getAllDwellingSlugs } from '@/lib/seo/dwellings';
 import { TRUCKS } from '@/lib/constants/trucks';
 import { AppShell } from '@/components/layout/AppShell';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import StructuredData from '@/components/seo/StructuredData';
 import {
   Truck,
@@ -29,7 +30,6 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { dwelling } = await params;
   const config = getDwellingConfig(dwelling);
-  const baseUrl = 'https://trucksizer.com';
 
   if (!config) {
     return {
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description = `Can your ${dwellingLower} fit in a 10ft, 15ft, or 20ft truck? 2.5D visual load simulation with real usable cubic footage and clearances.`;
   }
 
-  const canonicalUrl = `${baseUrl}/truck-size/${dwelling}`;
+  const canonicalUrl = absoluteUrl(`/truck-size/${dwelling}`);
 
   return {
     title,
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DwellingPage({ params }: Props) {
   const { dwelling } = await params;
   const config = getDwellingConfig(dwelling);
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://trucksizer.com').replace(/\/$/, '');
+  const baseUrl = SITE_URL;
 
   if (!config) {
     notFound();

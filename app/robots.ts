@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
+import { absoluteUrl } from '@/lib/siteUrl';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.trucksizer.com').replace(/\/$/, '');
-
   const aiBots = [
     'GPTBot',
     'PerplexityBot',
@@ -25,6 +24,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       })),
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

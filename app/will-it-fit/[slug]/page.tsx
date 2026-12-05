@@ -6,6 +6,12 @@ import { ITEMS, ItemDefinition } from '@/lib/constants/items';
 import { packTruck } from '@/lib/engine/packEngine';
 import { TruckCanvas } from '@/components/visualizer/TruckCanvas';
 import { FooterDirectory } from '@/components/layout/FooterDirectory';
+import SupplyCtaCard, { type SupplyContext } from '@/components/cro/SupplyCtaCard';
+import RelatedLinks, { type RelatedLinkItem } from '@/components/seo/RelatedLinks';
+import TrackedPlannerLink from '@/components/seo/TrackedPlannerLink';
+import { FIT_SLUG_ENTRIES, FIT_SLUG_MAP, KNOWN_FIT_SLUGS } from '@/lib/seo/fitSlugs';
+import { fitMeta } from '@/lib/seo/titles';
+import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import { CheckCircle2, XCircle, ArrowRight, Truck, ArrowLeft } from 'lucide-react';
 
 interface Props {
@@ -21,21 +27,8 @@ interface FitAnalysis {
   orientationText: string;
 }
 
-const KNOWN_SLUGS: Record<string, { itemId: string; truckId: TruckId }> = {
-  'king-mattress-in-10ft-truck': { itemId: 'king_bed', truckId: '10ft' },
-  'queen-bed-in-10ft-truck': { itemId: 'queen_bed', truckId: '10ft' },
-  'sectional-sofa-in-15ft-truck': { itemId: 'sofa_3seat', truckId: '15ft' },
-  '3-seat-sofa-in-10ft-truck': { itemId: 'sofa_3seat', truckId: '10ft' },
-  'dining-table-in-10ft-truck': { itemId: 'dining_table', truckId: '10ft' },
-  'dresser-in-10ft-truck': { itemId: 'dresser_6drawer', truckId: '10ft' },
-  'wardrobe-box-in-10ft-truck': { itemId: 'box_wardrobe', truckId: '10ft' },
-  'king-mattress-in-15ft-truck': { itemId: 'king_bed', truckId: '15ft' },
-  'queen-bed-in-15ft-truck': { itemId: 'queen_bed', truckId: '15ft' },
-  'sofa-in-20ft-truck': { itemId: 'sofa_3seat', truckId: '20ft' },
-};
-
 function parseSlug(slug: string): FitAnalysis | null {
-  const match = KNOWN_SLUGS[slug];
+  const match = FIT_SLUG_MAP[slug];
   if (!match) return null;
 
   const item = ITEMS[match.itemId];
@@ -81,7 +74,6 @@ function parseSlug(slug: string): FitAnalysis | null {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const analysis = parseSlug(slug);
-  const baseUrl = 'https://trucksizer.com';
 
   if (!analysis) {
     return { title: 'Will It Fit? | TruckSizer' };
@@ -97,36 +89,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     box_wardrobe: 'Wardrobe Box',
   };
 
-  const cleanTruckMap: Record<TruckId, string> = {
-    '10ft': '10ft Truck',
-    '15ft': '15ft Truck',
-    '20ft': '20ft Truck',
-    '26ft': '26ft Truck',
+  const brandTruckMap: Record<TruckId, string> = {
+    '10ft': "U-Haul 10'",
+    '15ft': "U-Haul 15'",
+    '20ft': "U-Haul 20'",
+    '26ft': "U-Haul 26'",
   };
 
   const itemName = cleanItemMap[analysis.item.id] || analysis.item.name.replace(/\s*\([^)]*\)/g, '').trim();
-  const truckName = cleanTruckMap[analysis.truckId] || `${analysis.truckId} Truck`;
+  const truckLabel = brandTruckMap[analysis.truckId] || `${analysis.truckId} Truck`;
 
-  let title = `Will a ${itemName} Fit in a ${truckName}? (Exact Angles & Fit Test)`;
-  if (title.length > 59) {
-    title = `Will a ${itemName} Fit in a ${truckName}? (Angles & Fit Test)`;
-  }
-  if (title.length > 59) {
-    title = `Will a ${itemName} Fit in a ${truckName}? (Exact Fit Test)`;
-  }
-  if (title.length > 59) {
-    title = `Will a ${itemName} Fit in a ${truckName}? (Fit Test)`;
-  }
-  if (title.length > 59) {
-    title = `Will a ${itemName} Fit a ${truckName}? (Fit Test)`;
-  }
-
-  let description = `Check if a ${itemName} fits inside a ${truckName}. Visual interior dimensions, doorway clearance, and loading orientation tips to avoid getting stuck.`;
-  if (description.length > 154) {
-    description = `Check if a ${itemName} fits inside a ${truckName}. Visual interior dimensions, doorway clearance, and orientation tips to avoid getting stuck.`;
-  }
-
-  const canonicalUrl = `${baseUrl}/will-it-fit/${slug}`;
+  const { title, description } = fitMeta(itemName, truckLabel);
+  const canonicalUrl = absoluteUrl(`/will-it-fit/${slug}`);
 
   return {
     title,
@@ -150,13 +124,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  return Object.keys(KNOWN_SLUGS).map((slug) => ({ slug }));
+  return KNOWN_FIT_SLUGS.map((slug) => ({ slug }));
 }
 
 export default async function WillItFitPage({ params }: Props) {
   const { slug } = await params;
   const analysis = parseSlug(slug);
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://trucksizer.com').replace(/\/$/, '');
+  const baseUrl = SITE_URL;
 
   if (!analysis) {
     notFound();
@@ -242,13 +216,15 @@ export default async function WillItFitPage({ params }: Props) {
           <ArrowLeft className="w-4 h-4 text-zinc-400" />
           <span>TRUCK<span className="text-[#FF5500]">SIZER</span></span>
         </Link>
-        <Link
-          href="/"
+        <TrackedPlannerLink
+          href={`/?truck=${truckId}`}
+          placement="will-it-fit-header"
+          truckId={truckId}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5500] hover:bg-[#E04B00] text-white text-xs font-semibold transition-colors"
         >
           <span>Calculate Full Move</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
+        </TrackedPlannerLink>
       </header>
 
       {/* Hero Section */}
@@ -357,6 +333,74 @@ export default async function WillItFitPage({ params }: Props) {
           </div>
         </div>
 
+        {/* Contextual Supply & Tie-Down CTA */}
+        {(() => {
+          const ctx: SupplyContext =
+            /mattress|bed/.test(slug) ? 'mattress' :
+            /sofa|couch|sectional/.test(slug) ? 'sofa' :
+            /table/.test(slug) ? 'table' :
+            /dresser|wardrobe/.test(slug) ? 'dresser' : 'general';
+
+          const cleanItemName = item.name.replace(/\s*\([^)]*\)/g, '').trim();
+
+          const dimensionsSlugMap: Record<TruckId, string> = {
+            '10ft': '/dimensions/10ft-uhaul-specs',
+            '15ft': '/dimensions/15ft-uhaul-specs',
+            '20ft': '/dimensions/20ft-uhaul-specs',
+            '26ft': '/dimensions/26ft-uhaul-specs',
+          };
+
+          const formatFitLabel = (entrySlug: string) =>
+            entrySlug
+              .split('-')
+              .map((w) => (w === 'in' ? 'in' : w.charAt(0).toUpperCase() + w.slice(1)))
+              .join(' ');
+
+          const sameItemOtherTrucks: RelatedLinkItem[] = FIT_SLUG_ENTRIES
+            .filter((e) => e.itemId === item.id && e.slug !== slug)
+            .map((e) => ({
+              href: `/will-it-fit/${e.slug}`,
+              label: formatFitLabel(e.slug),
+              hint: `Check ${cleanItemName} fit in ${e.truckId} truck`,
+            }));
+
+          const otherItemsSameTruck: RelatedLinkItem[] = FIT_SLUG_ENTRIES
+            .filter((e) => e.truckId === truckId && e.slug !== slug)
+            .slice(0, 4)
+            .map((e) => ({
+              href: `/will-it-fit/${e.slug}`,
+              label: formatFitLabel(e.slug),
+              hint: `Fit check for ${truck.name}`,
+            }));
+
+          return (
+            <>
+              <SupplyCtaCard
+                context={ctx}
+                placement="will-it-fit-mid"
+                heading={`Moving a ${cleanItemName}?`}
+              />
+              <RelatedLinks
+                title="Keep planning"
+                links={[
+                  {
+                    href: dimensionsSlugMap[truckId] || '/dimensions/box-truck',
+                    label: `${truck.name} full dimensions`,
+                    hint: 'Interior size, door opening, cubic feet',
+                  },
+                  {
+                    href: `/?truck=${truckId}`,
+                    label: 'Plan your whole move',
+                    hint: 'Test the full load in the planner',
+                  },
+                  ...sameItemOtherTrucks,
+                  ...otherItemsSameTruck,
+                ]}
+              />
+            </>
+          );
+        })()}
+
         {/* Bottom CTA Card */}
         <div className="p-4 rounded-md bg-[#111318] border border-[#1F242F] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
@@ -365,12 +409,14 @@ export default async function WillItFitPage({ params }: Props) {
               Input your complete furniture and box inventory into the interactive 2.5D visualizer to calculate vehicle fit.
             </p>
           </div>
-          <Link
-            href="/"
+          <TrackedPlannerLink
+            href={`/?truck=${truckId}`}
+            placement="will-it-fit-bottom"
+            truckId={truckId}
             className="shrink-0 px-3.5 py-2 rounded-md bg-[#FF5500] hover:bg-[#E04B00] text-white text-xs font-semibold tracking-wide uppercase transition-colors"
           >
             Launch Sizing Workspace
-          </Link>
+          </TrackedPlannerLink>
         </div>
 
         {/* Crawlable Internal Link Directory */}
