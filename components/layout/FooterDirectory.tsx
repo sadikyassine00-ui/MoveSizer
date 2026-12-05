@@ -31,6 +31,10 @@ const BRAND_FLANKING_LINKS = [
   { slug: '15ft-uhaul-specs', label: 'U-Haul 15-Foot Truck Specs' },
   { slug: '20ft-uhaul-specs', label: 'U-Haul 20-Foot Truck Specs' },
   { slug: '26ft-uhaul-specs', label: 'U-Haul 26-Foot Super Mover Specs' },
+  { slug: '12ft-penske-specs', label: 'Penske 12-Foot Truck Specs' },
+  { slug: '16ft-penske-specs', label: 'Penske 16-Foot Truck Specs' },
+  { slug: '12ft-budget-specs', label: 'Budget 12-Foot Truck Specs' },
+  { slug: '16ft-budget-specs', label: 'Budget 16-Foot Truck Specs' },
 ];
 
 const HOW_TO_PACK_LINKS = [
@@ -76,7 +80,7 @@ export function FooterDirectory() {
         <div className="space-y-3">
           <div className="flex items-center gap-1.5 text-zinc-200 font-semibold uppercase tracking-wider text-[11px]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#FF5500]" strokeWidth={1.5} />
-            <span>U-Haul Fleet Specs</span>
+            <span>Fleet Brand Specs</span>
           </div>
           <ul className="space-y-1.5">
             {BRAND_FLANKING_LINKS.map((item) => (
