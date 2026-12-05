@@ -14,10 +14,10 @@ export function brandDimensionsMeta(
   dwellingLabel: string
 ): MetaTitleDescription {
   const candidates = [
-    `${brand} ${sizeLabel} Truck: What Fits, Interior Layout & Clearances`,
-    `${brand} ${sizeLabel} Dimensions: What Fits & Interior Clearances`,
-    `${brand} ${sizeLabel} Truck: Interior Fit, Layout & Clearances`,
-    `${brand} ${sizeLabel} Truck Dimensions & What Fits`,
+    `${brand} ${sizeLabel} Truck Dimensions: What Fits & Specs`,
+    `${brand} ${sizeLabel} Dimensions: What Fits & Specs`,
+    `${brand} ${sizeLabel} Truck Dimensions & Specs`,
+    `${brand} ${sizeLabel} Dimensions & What Fits`,
   ];
   const title = candidates.find((t) => t.length <= 59) ?? candidates[candidates.length - 1];
 
@@ -36,10 +36,10 @@ export function brandDimensionsMeta(
  */
 export function genericDimensionsMeta(sizeLabel: string): MetaTitleDescription {
   const candidates = [
-    `${sizeLabel} Box Truck: What Fits, Interior Layout & Clearances`,
-    `${sizeLabel} Truck: What Fits, Interior Layout & Clearances`,
-    `${sizeLabel} Truck: Interior Fit, Layout & Clearances`,
-    `${sizeLabel} Dimensions: Usable Space & Fit Guide`,
+    `${sizeLabel} Moving Truck Dimensions: What Fits & Specs`,
+    `${sizeLabel} Truck Dimensions: What Fits & Specs`,
+    `${sizeLabel} Truck Dimensions & Specs`,
+    `${sizeLabel} Dimensions: What Fits & Specs`,
   ];
   const title = candidates.find((t) => t.length <= 59) ?? candidates[candidates.length - 1];
 
