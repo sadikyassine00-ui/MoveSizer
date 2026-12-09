@@ -31,9 +31,12 @@ export default function DynamicBoxKitCard({
   const exactPieces = small + medium + large + wardrobe;
 
   const amazonTag = process.env.NEXT_PUBLIC_AMAZON_TAG?.trim();
-  const amazonSearchUrl = `https://www.amazon.com/s?k=moving+box+kit+${exactPieces}+piece+heavy+duty+wardrobe${
-    amazonTag ? `&tag=${encodeURIComponent(amazonTag)}` : ''
-  }`;
+  const hasVerifiedAmazonTag = Boolean(amazonTag);
+  const amazonSearchUrl = hasVerifiedAmazonTag
+    ? `https://www.amazon.com/s?k=moving+box+kit+${exactPieces}+piece+heavy+duty+wardrobe&tag=${encodeURIComponent(
+        amazonTag as string
+      )}`
+    : null;
 
   const handleAmazonClick = () => {
     trackBoxKitClicked({
@@ -60,7 +63,9 @@ export default function DynamicBoxKitCard({
               <span>Tailored Packing Supply Kit</span>
             </div>
             <h4 className="text-base font-bold text-white mt-0.5">
-              Order Exact {exactPieces}-Piece Box &amp; Tape Kit on Amazon
+              {hasVerifiedAmazonTag
+                ? `Order Exact ${exactPieces}-Piece Box & Tape Kit on Amazon`
+                : `Recommended ${exactPieces}-Piece Box & Tape Breakdown`}
             </h4>
             <p className="text-xs text-[#9CA3AF] mt-0.5">
               Calculated precisely for {dwellingLabel}. Heavy-duty corrugated cardboard rated for high-density truck stacking.
@@ -68,16 +73,18 @@ export default function DynamicBoxKitCard({
           </div>
         </div>
 
-        <a
-          href={amazonSearchUrl}
-          target="_blank"
-          rel="sponsored nofollow noopener noreferrer"
-          onClick={handleAmazonClick}
-          className="px-4 py-2.5 rounded-lg bg-[#FF9900] hover:bg-[#E68A00] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition-all shadow-md shadow-[#FF9900]/20"
-        >
-          <span>Get Kit on Amazon</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        {amazonSearchUrl && (
+          <a
+            href={amazonSearchUrl}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            onClick={handleAmazonClick}
+            className="px-4 py-2.5 rounded-lg bg-[#FF9900] hover:bg-[#E68A00] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition-all shadow-md shadow-[#FF9900]/20"
+          >
+            <span>Get Kit on Amazon</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        )}
       </div>
 
       <div className="mt-4 pt-3 border-t border-[#1F242F] grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
@@ -103,13 +110,13 @@ export default function DynamicBoxKitCard({
         <span className="flex items-center gap-1">
           <Check className="w-3 h-3 text-[#10B981]" /> Includes 3 rolls commercial packing tape + bubble cushion
         </span>
-        <span className="font-medium text-[#D1D5DB] hidden sm:inline">Prime 1-Day Delivery Available</span>
       </div>
 
-      {/* FTC Affiliate Disclosure */}
-      <div className="mt-3 pt-2.5 border-t border-[#1F242F]/70">
-        <AffiliateDisclosure />
-      </div>
+      {hasVerifiedAmazonTag && (
+        <div className="mt-3 pt-2.5 border-t border-[#1F242F]/70">
+          <AffiliateDisclosure />
+        </div>
+      )}
     </div>
   );
 }

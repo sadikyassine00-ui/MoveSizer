@@ -8,6 +8,7 @@ import {
 import LazyVisualizer from '@/components/visualizer/LazyVisualizer';
 import { MovingLaborBookingBox, DynamicBoxKitCard } from '@/components/cro';
 import StructuredData from '@/components/seo/StructuredData';
+import { GlobalFooter } from '@/components/layout/GlobalFooter';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
   Layers,
@@ -327,6 +328,8 @@ export default async function HowToPackPage({ params }: Props) {
           </div>
         </section>
       </main>
+
+      <GlobalFooter />
     </div>
   );
 }

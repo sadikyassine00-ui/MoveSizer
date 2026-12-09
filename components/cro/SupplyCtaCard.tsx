@@ -65,10 +65,13 @@ const CONTEXT_SUPPLIES: Record<SupplyContext, { title: string; subtitle: string;
   },
 };
 
-function buildAmazonUrl(query: string): string {
+function getAmazonTag(): string | undefined {
   const tag = process.env.NEXT_PUBLIC_AMAZON_TAG?.trim();
-  const base = `https://www.amazon.com/s?k=${query}`;
-  return tag ? `${base}&tag=${encodeURIComponent(tag)}` : base;
+  return tag || undefined;
+}
+
+function buildAmazonUrl(query: string, tag: string): string {
+  return `https://www.amazon.com/s?k=${query}&tag=${encodeURIComponent(tag)}`;
 }
 
 export interface SupplyCtaCardProps {
@@ -85,6 +88,7 @@ export default function SupplyCtaCard({
   className = '',
 }: SupplyCtaCardProps) {
   const config = CONTEXT_SUPPLIES[context] || CONTEXT_SUPPLIES.general;
+  const amazonTag = getAmazonTag();
 
   return (
     <div
@@ -104,29 +108,43 @@ export default function SupplyCtaCard({
       </div>
 
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {config.items.map((item) => (
-          <a
-            key={item.id}
-            href={buildAmazonUrl(item.query)}
-            target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
-            onClick={() => trackSupplyCtaClicked(placement, item.id)}
-            className="flex items-center justify-between gap-3 rounded-lg border border-[#262B38] bg-[#181B22] hover:border-[#FF9900]/60 hover:bg-[#1E222B] px-3.5 py-2.5 transition-all group"
-          >
-            <div className="min-w-0">
-              <div className="text-xs font-bold text-white group-hover:text-[#FF9900] transition-colors truncate">
-                {item.label}
+        {config.items.map((item) =>
+          amazonTag ? (
+            <a
+              key={item.id}
+              href={buildAmazonUrl(item.query, amazonTag)}
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              onClick={() => trackSupplyCtaClicked(placement, item.id)}
+              className="flex items-center justify-between gap-3 rounded-lg border border-[#262B38] bg-[#181B22] hover:border-[#FF9900]/60 hover:bg-[#1E222B] px-3.5 py-2.5 transition-all group"
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-white group-hover:text-[#FF9900] transition-colors truncate">
+                  {item.label}
+                </div>
+                <div className="text-[11px] text-[#9CA3AF] truncate">{item.sublabel}</div>
               </div>
-              <div className="text-[11px] text-[#9CA3AF] truncate">{item.sublabel}</div>
+              <ExternalLink className="w-3.5 h-3.5 text-[#FF9900] shrink-0" />
+            </a>
+          ) : (
+            <div
+              key={item.id}
+              className="flex items-center justify-between gap-3 rounded-lg border border-[#262B38] bg-[#181B22] px-3.5 py-2.5"
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-white truncate">{item.label}</div>
+                <div className="text-[11px] text-[#9CA3AF] truncate">{item.sublabel}</div>
+              </div>
             </div>
-            <ExternalLink className="w-3.5 h-3.5 text-[#FF9900] shrink-0" />
-          </a>
-        ))}
+          )
+        )}
       </div>
 
-      <div className="mt-3">
-        <AffiliateDisclosure />
-      </div>
+      {amazonTag && (
+        <div className="mt-3">
+          <AffiliateDisclosure />
+        </div>
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { TRUCKS, TruckId } from '@/lib/constants/trucks';
 import { ITEMS, ItemDefinition } from '@/lib/constants/items';
 import { packTruck } from '@/lib/engine/packEngine';
 import { TruckCanvas } from '@/components/visualizer/TruckCanvas';
-import { FooterDirectory } from '@/components/layout/FooterDirectory';
+import { GlobalFooter } from '@/components/layout/GlobalFooter';
 import SupplyCtaCard, { type SupplyContext } from '@/components/cro/SupplyCtaCard';
 import RelatedLinks, { type RelatedLinkItem } from '@/components/seo/RelatedLinks';
 import TrackedPlannerLink from '@/components/seo/TrackedPlannerLink';
@@ -419,9 +419,23 @@ export default async function WillItFitPage({ params }: Props) {
           </TrackedPlannerLink>
         </div>
 
-        {/* Crawlable Internal Link Directory */}
-        <FooterDirectory />
+        {/* Frequently Asked Questions Directly Above Footer */}
+        <section aria-labelledby="will-it-fit-faq-heading" className="space-y-4 pt-4 border-t border-[#1F242F]">
+          <h2 id="will-it-fit-faq-heading" className="text-lg font-bold text-white tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-3">
+            {faqJsonLd.mainEntity.map((faq) => (
+              <div key={faq.name} className="rounded-xl border border-[#1F242F] bg-[#111318] p-4 space-y-1.5">
+                <h3 className="text-sm font-semibold text-white">{faq.name}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{faq.acceptedAnswer.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <GlobalFooter />
     </div>
   );
 }

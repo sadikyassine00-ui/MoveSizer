@@ -205,21 +205,41 @@ describe('SEO Playbook v4.0 - Data Manifest & Programmatic Engine', () => {
     const requiredDisclosure =
       'TruckSizer is supported by our users. When you purchase moving supplies or book labor through our links, we may earn an affiliate commission at no additional cost to you.';
 
-    it('renders the exact FTC disclosure on DynamicBoxKitCard', async () => {
+    it('omits untagged Amazon links and FTC disclosure when NEXT_PUBLIC_AMAZON_TAG is unset, and renders both when set', async () => {
       const React = await import('react');
       const { renderToStaticMarkup } = await import('react-dom/server');
       const { default: DynamicBoxKitCard } = await import(
         '@/components/cro/DynamicBoxKitCard'
       );
 
-      const html = renderToStaticMarkup(
-        React.createElement(DynamicBoxKitCard, {
-          boxCountTotal: 42,
-          dwellingLabel: '1 Bedroom',
-        })
-      );
+      const originalTag = process.env.NEXT_PUBLIC_AMAZON_TAG;
+      try {
+        delete process.env.NEXT_PUBLIC_AMAZON_TAG;
+        const untaggedHtml = renderToStaticMarkup(
+          React.createElement(DynamicBoxKitCard, {
+            boxCountTotal: 42,
+            dwellingLabel: '1 Bedroom',
+          })
+        );
+        expect(untaggedHtml).not.toContain('amazon.com');
+        expect(untaggedHtml).not.toContain(requiredDisclosure);
 
-      expect(html).toContain(requiredDisclosure);
+        process.env.NEXT_PUBLIC_AMAZON_TAG = 'trucksizer-20';
+        const taggedHtml = renderToStaticMarkup(
+          React.createElement(DynamicBoxKitCard, {
+            boxCountTotal: 42,
+            dwellingLabel: '1 Bedroom',
+          })
+        );
+        expect(taggedHtml).toContain('tag=trucksizer-20');
+        expect(taggedHtml).toContain(requiredDisclosure);
+      } finally {
+        if (originalTag === undefined) {
+          delete process.env.NEXT_PUBLIC_AMAZON_TAG;
+        } else {
+          process.env.NEXT_PUBLIC_AMAZON_TAG = originalTag;
+        }
+      }
     });
 
     it('renders the exact FTC disclosure on MovingLaborBookingBox', async () => {

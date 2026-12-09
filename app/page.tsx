@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AppShell } from '@/components/layout/AppShell';
+import { FooterInfoSection } from '@/components/layout/FooterInfoSection';
 
 const HOME_FAQS = [
   {
@@ -26,7 +27,7 @@ export default function Home() {
       <h1 className="sr-only">
         Moving Truck Sizing Calculator &amp; 2.5D Visual Cargo Planner
       </h1>
-      <AppShell initialPreset="studio" initialTruckId="10ft" />
+      <AppShell initialPreset="studio" initialTruckId="10ft" showFooter={false} />
 
       {/* Server-rendered SEO & methodology section below the interactive workspace */}
       <section
@@ -43,7 +44,7 @@ export default function Home() {
             </h2>
             <p className="text-sm text-zinc-400 leading-relaxed">
               Choosing between a 10ft, 15ft, 20ft, or 26ft rental truck comes down to usable floor
-              space and ceiling height—not just advertised cubic feet. TruckSizer models your
+              space and ceiling height, not just advertised cubic feet. TruckSizer models your
               household move using real-world packed furniture dimensions: mattresses and
               tabletops stood on edge along the side wall, sofas stood vertically against the front
               bulkhead, heavy dressers placed flat on the deck, and uniform box tiers stacked
@@ -65,19 +66,26 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {HOME_FAQS.map((faq) => (
-              <div
-                key={faq.q}
-                className="rounded-xl border border-[#1F242F] bg-[#111318] p-4 space-y-1.5"
-              >
-                <h3 className="text-sm font-semibold text-white">{faq.q}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+          <div className="space-y-4">
+            <h2 className="text-lg font-bold text-white tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {HOME_FAQS.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="rounded-xl border border-[#1F242F] bg-[#111318] p-4 space-y-1.5"
+                >
+                  <h3 className="text-sm font-semibold text-white">{faq.q}</h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      <FooterInfoSection />
     </main>
   );
 }

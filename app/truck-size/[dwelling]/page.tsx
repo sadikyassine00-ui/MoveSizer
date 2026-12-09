@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getDwellingConfig, getAllDwellingSlugs } from '@/lib/seo/dwellings';
 import { TRUCKS } from '@/lib/constants/trucks';
 import { AppShell } from '@/components/layout/AppShell';
+import { FooterInfoSection } from '@/components/layout/FooterInfoSection';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import StructuredData from '@/components/seo/StructuredData';
 import {
@@ -187,6 +188,7 @@ export default async function DwellingPage({ params }: Props) {
           initialTruckId={config.truckId}
           presetType={config.presetId}
           truckSize={config.truckId}
+          showFooter={false}
         />
       </main>
 
@@ -258,23 +260,7 @@ export default async function DwellingPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Section 4: Specific FAQ Section */}
-          <div className="space-y-4">
-            <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#0066FF]" />
-              <span>Frequently Asked Questions: {config.name} Truck Sizing</span>
-            </h2>
-            <div className="space-y-3">
-              {config.faq.map((faqItem, idx) => (
-                <div key={idx} className="p-4 rounded-md bg-[#111318] border border-[#1F242F] space-y-1.5">
-                  <h3 className="text-white font-semibold text-sm">{faqItem.question}</h3>
-                  <p className="text-zinc-400 text-xs leading-relaxed">{faqItem.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Section 5: Crawlable Internal Links Mesh */}
+          {/* Section 4: Crawlable Internal Links Mesh */}
           <div className="space-y-4 pt-4 border-t border-[#1F242F]">
             <h2 className="text-base font-bold text-white tracking-tight">
               Compare Other Dwelling Sizing Guides
@@ -303,8 +289,26 @@ export default async function DwellingPage({ params }: Props) {
               })}
             </div>
           </div>
+
+          {/* Section 5: Specific FAQ Section Directly Above Global Footer */}
+          <div className="space-y-4 pt-4 border-t border-[#1F242F]">
+            <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-[#0066FF]" />
+              <span>Frequently Asked Questions: {config.name} Truck Sizing</span>
+            </h2>
+            <div className="space-y-3">
+              {config.faq.map((faqItem, idx) => (
+                <div key={idx} className="p-4 rounded-md bg-[#111318] border border-[#1F242F] space-y-1.5">
+                  <h3 className="text-white font-semibold text-sm">{faqItem.question}</h3>
+                  <p className="text-zinc-400 text-xs leading-relaxed">{faqItem.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
+      <FooterInfoSection />
     </div>
   );
 }

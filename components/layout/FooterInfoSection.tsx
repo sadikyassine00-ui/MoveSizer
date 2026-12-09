@@ -144,19 +144,25 @@ export function FooterInfoSection() {
           </p>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#1F242F] text-xs text-zinc-400">
-            <div className="flex items-center gap-4">
-              <Link href="/how-we-calculate" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
-                How We Calculate
+            <nav aria-label="Legal and trust links" className="flex flex-wrap items-center gap-4">
+              <Link href="/about" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
+                About
+              </Link>
+              <Link href="/contact" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
+                Contact
               </Link>
               <Link href="/privacy" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
                 Privacy Policy
               </Link>
               <Link href="/terms" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
-                Terms of Service
+                Terms of Use
               </Link>
-            </div>
+              <Link href="/how-we-calculate" className="text-zinc-300 hover:text-white transition-colors underline-offset-2 hover:underline">
+                How We Calculate
+              </Link>
+            </nav>
             <div className="text-zinc-400">
-              © {new Date().getFullYear()} TruckSizer. All rights reserved.
+              &copy; {new Date().getFullYear()} TruckSizer. All rights reserved.
             </div>
           </div>
         </div>

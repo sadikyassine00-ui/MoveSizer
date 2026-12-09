@@ -14,6 +14,7 @@ import {
   DynamicBoxKitCard,
 } from '@/components/cro';
 import StructuredData from '@/components/seo/StructuredData';
+import { GlobalFooter } from '@/components/layout/GlobalFooter';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
   Scale,
@@ -509,6 +510,8 @@ export default async function ComparisonPage({ params }: Props) {
           </div>
         </section>
       </main>
+
+      <GlobalFooter />
     </div>
   );
 }

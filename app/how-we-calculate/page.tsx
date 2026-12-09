@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Calculator, ShieldCheck, Layers, Truck } from 'lucide-react';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
+import { GlobalFooter } from '@/components/layout/GlobalFooter';
 
 const baseUrl = SITE_URL;
 
@@ -151,7 +152,36 @@ export default function HowWeCalculatePage() {
             <li><strong>Phase 5 (Box Columns):</strong> Consolidates small, medium, and large boxes into dense, floor-to-ceiling vertical tiers.</li>
           </ul>
         </section>
+
+        {/* Frequently Asked Questions Directly Above Footer */}
+        <section aria-labelledby="calc-faq-heading" className="space-y-4 pt-4 border-t border-[#1F242F]">
+          <h2 id="calc-faq-heading" className="text-lg font-bold text-white">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-3">
+            <div className="rounded-md border border-[#1F242F] bg-[#111318] p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">Why does TruckSizer reserve an 18% packing buffer?</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Gross truck volume measures empty space wall to wall. Wheel wells, furniture curves, and strap clearances prevent 100% fill, so usable capacity is modeled at 82% of gross volume.
+              </p>
+            </div>
+            <div className="rounded-md border border-[#1F242F] bg-[#111318] p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">Are boxes and furniture weights included in the estimate?</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Yes. Each standard furniture item and box tier adds an estimated weight in pounds that is compared against the selected truck&apos;s maximum payload rating.
+              </p>
+            </div>
+            <div className="rounded-md border border-[#1F242F] bg-[#111318] p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">When should I upgrade to the next truck size?</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                When your load exceeds 71% of usable capacity, careful ceiling-height stacking is required. Above 85%, upgrading to the next truck size helps prevent moving-day overflow.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <GlobalFooter />
     </div>
   );
 }

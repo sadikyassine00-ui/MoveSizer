@@ -23,6 +23,7 @@ interface AppShellProps {
   truckSize?: TruckId | string;
   presetType?: PresetId | string;
   preloadedItems?: Record<string, number>;
+  showFooter?: boolean;
 }
 
 function resolveTruckId(raw?: string): TruckId | undefined {
@@ -50,6 +51,7 @@ export function AppShell({
   truckSize,
   presetType,
   preloadedItems,
+  showFooter = true,
 }: AppShellProps) {
   const effectivePreset: PresetId =
     resolvePresetId(presetType as string) || initialPreset || 'studio';
@@ -514,7 +516,7 @@ export function AppShell({
       </div>
 
       {/* 3. Below-Canvas Informational Section & Compliance */}
-      <FooterInfoSection />
+      {showFooter && <FooterInfoSection />}
 
       {/* 4. Load Manifest Modal */}
       <LoadManifestModal

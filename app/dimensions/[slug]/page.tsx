@@ -16,6 +16,7 @@ import {
   SupplyCtaCard,
 } from '@/components/cro';
 import { StructuredData, VehicleSpecMatrix, TrackedPlannerLink } from '@/components/seo';
+import { GlobalFooter } from '@/components/layout/GlobalFooter';
 import { brandDimensionsMeta, genericDimensionsMeta } from '@/lib/seo/titles';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 import {
@@ -373,22 +374,6 @@ export default async function DimensionPage({ params }: Props) {
           </ul>
         </section>
 
-        {/* Task 1: Visible FAQ Section (Google & Bing Copilot Snippet Optimization) */}
-        <section aria-labelledby="dimensions-faq-heading" className="space-y-4 pt-4 border-t border-[#1F242F]">
-          <h2 id="dimensions-faq-heading" className="text-lg font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-[#0066FF]" />
-            <span>Frequently Asked Questions: {truckSizeName} Dimensions</span>
-          </h2>
-          <div className="space-y-3">
-            {faqItems.map((faq, idx) => (
-              <div key={idx} className="rounded-xl border border-[#1F242F] bg-[#111318] p-4 space-y-1.5 shadow-md">
-                <h3 className="text-sm font-semibold text-white">{faq.question}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed font-sans">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Adjacent Size Navigation Cross-Links */}
         <nav aria-label="Adjacent truck sizes" className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1F242F]">
           {spec.adjacentSizes.previous ? (
@@ -427,7 +412,25 @@ export default async function DimensionPage({ params }: Props) {
             </Link>
           )}
         </nav>
+
+        {/* Visible FAQ Section Directly Above Global Footer */}
+        <section aria-labelledby="dimensions-faq-heading" className="space-y-4 pt-4 border-t border-[#1F242F]">
+          <h2 id="dimensions-faq-heading" className="text-lg font-bold text-white flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-[#0066FF]" />
+            <span>Frequently Asked Questions: {truckSizeName} Dimensions</span>
+          </h2>
+          <div className="space-y-3">
+            {faqItems.map((faq, idx) => (
+              <div key={idx} className="rounded-xl border border-[#1F242F] bg-[#111318] p-4 space-y-1.5 shadow-md">
+                <h3 className="text-sm font-semibold text-white">{faq.question}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed font-sans">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <GlobalFooter />
     </div>
   );
 }

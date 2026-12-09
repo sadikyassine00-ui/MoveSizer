@@ -180,10 +180,18 @@ export function FooterDirectory() {
           <ul className="space-y-1.5">
             <li>
               <Link
-                href="/how-we-calculate"
+                href="/about"
                 className="text-zinc-400 hover:text-white transition-colors block py-0.5"
               >
-                Volumetric Formula
+                About TruckSizer
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="text-zinc-400 hover:text-white transition-colors block py-0.5"
+              >
+                Contact Support
               </Link>
             </li>
             <li>
@@ -191,7 +199,7 @@ export function FooterDirectory() {
                 href="/how-we-calculate"
                 className="text-zinc-400 hover:text-white transition-colors block py-0.5"
               >
-                18% Safety Buffer
+                Volumetric Formula
               </Link>
             </li>
             <li>
@@ -207,7 +215,7 @@ export function FooterDirectory() {
                 href="/terms"
                 className="text-zinc-400 hover:text-white transition-colors block py-0.5"
               >
-                Terms of Use &amp; Disclaimer
+                Terms of Use
               </Link>
             </li>
           </ul>
