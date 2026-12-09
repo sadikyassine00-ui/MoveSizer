@@ -78,11 +78,11 @@ export default function ContactPage() {
               Submit data access, deletion, or opt-out inquiries regarding quote requests, cookies, or analytics.
             </p>
             <a
-              href="mailto:privacy@trucksizer.com?subject=TruckSizer%20Privacy%20Request"
+              href="mailto:support@trucksizer.com?subject=TruckSizer%20Privacy%20Request"
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#181B22] hover:bg-[#222632] border border-[#2D3342] text-white text-xs font-semibold transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-[#0066FF]" />
-              <span>privacy@trucksizer.com</span>
+              <span>support@trucksizer.com</span>
             </a>
           </div>
         </section>

@@ -138,8 +138,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             TruckSizer honors browser-level <strong>Global Privacy Control (GPC)</strong> signals as a valid request to opt out of data sharing for targeted advertising where applicable. You may also exercise any state privacy right by emailing{' '}
-            <a href="mailto:privacy@trucksizer.com" className="text-[#FF5500] hover:underline">
-              privacy@trucksizer.com
+            <a href="mailto:support@trucksizer.com" className="text-[#FF5500] hover:underline">
+              support@trucksizer.com
             </a>
             .
           </p>
@@ -149,8 +149,8 @@ export default function PrivacyPage() {
           <h2 className="text-base font-semibold text-white">8. Children&apos;s Privacy</h2>
           <p>
             TruckSizer is a general-audience moving and logistics planning utility and is not directed to children under the age of 13 (or under 16 in jurisdictions where a higher age threshold applies). We do not knowingly collect personal information from children. If you believe a child has submitted personal information through our site, contact{' '}
-            <a href="mailto:privacy@trucksizer.com" className="text-[#FF5500] hover:underline">
-              privacy@trucksizer.com
+            <a href="mailto:support@trucksizer.com" className="text-[#FF5500] hover:underline">
+              support@trucksizer.com
             </a>{' '}
             and we will delete it promptly.
           </p>
@@ -160,8 +160,8 @@ export default function PrivacyPage() {
           <h2 className="text-base font-semibold text-white">9. Security, Retention &amp; Contact</h2>
           <p>
             All form submissions and API payloads are encrypted in transit using TLS. We retain lead and load-plan records only as long as needed to fulfill your request or comply with legal obligations. For privacy questions or deletion requests, email{' '}
-            <a href="mailto:privacy@trucksizer.com" className="text-[#FF5500] hover:underline">
-              privacy@trucksizer.com
+            <a href="mailto:support@trucksizer.com" className="text-[#FF5500] hover:underline">
+              support@trucksizer.com
             </a>{' '}
             or visit our{' '}
             <Link href="/contact" className="text-[#FF5500] hover:underline">
