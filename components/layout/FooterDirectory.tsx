@@ -38,8 +38,15 @@ const BRAND_FLANKING_LINKS = [
 ];
 
 const HOW_TO_PACK_LINKS = [
-  { slug: 'moving-truck', label: 'How to Pack a Moving Truck (4 Phases)' },
-  { slug: 'furniture-loading', label: 'How to Load Heavy Furniture (Damage-Free)' },
+  { href: '/guides', label: 'All Moving Guides (Hub)' },
+  { href: '/guides/estimate-moving-truck-size', label: 'Estimate Truck Size by Volume' },
+  { href: '/guides/uhaul-vs-penske-vs-budget-dimensions-fees', label: 'U-Haul vs Penske vs Budget' },
+  { href: '/guides/how-to-load-a-moving-truck', label: 'How to Load & Protect Furniture' },
+  { href: '/guides/moving-truck-clearance-mistakes', label: 'Bridge & Driveway Clearances' },
+  { href: '/guides/apartment-move-out-packing-checklist', label: 'Apartment Packing Checklist' },
+  { href: '/guides/local-vs-long-distance-truck-rental-costs', label: 'Local vs Long-Distance Costs' },
+  { href: '/how-to-pack/moving-truck', label: 'How to Pack a Moving Truck (4 Phases)' },
+  { href: '/how-to-pack/furniture-loading', label: 'How to Load Heavy Furniture' },
 ];
 
 const COMPARISON_LINKS = [
@@ -105,9 +112,9 @@ export function FooterDirectory() {
           </div>
           <ul className="space-y-1.5">
             {HOW_TO_PACK_LINKS.map((item) => (
-              <li key={item.slug}>
+              <li key={item.href}>
                 <Link
-                  href={`/how-to-pack/${item.slug}`}
+                  href={item.href}
                   className="text-zinc-400 hover:text-white transition-colors block py-0.5 truncate"
                   title={item.label}
                 >

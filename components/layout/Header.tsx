@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { TRUCKS, TRUCK_ORDER, TruckId } from '@/lib/constants/trucks';
-import { Truck, RotateCcw, Menu } from 'lucide-react';
+import { Truck, RotateCcw, Menu, BookOpen } from 'lucide-react';
 
 interface HeaderProps {
   selectedTruckId: TruckId;
@@ -58,8 +59,16 @@ export function Header({
         </div>
       </div>
 
-      {/* 3. Streamlined Utility Strip: Unit Toggle & Clear All */}
+      {/* 3. Streamlined Utility Strip: Guides, Unit Toggle & Clear All */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <Link
+          href="/guides"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090A0C] border border-[#1F242F] hover:border-zinc-500 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+        >
+          <BookOpen className="w-3.5 h-3.5 text-[#FF5500]" strokeWidth={1.5} />
+          <span>Guides</span>
+        </Link>
+
         {/* Unit Toggle: [Imperial / Metric] */}
         <button
           type="button"

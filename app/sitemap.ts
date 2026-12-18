@@ -4,6 +4,7 @@ import { getCanonicalDimensionSlugs } from '@/lib/seo/dimensions';
 import { getAllHowToPackSlugs } from '@/lib/seo/howToPack';
 import { getCanonicalComparisonSlugs } from '@/lib/seo/comparisons';
 import { KNOWN_FIT_SLUGS } from '@/lib/seo/fitSlugs';
+import { getAllGuideSlugs } from '@/lib/seo/guides';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date('2026-09-05T18:00:00Z'),
       changeFrequency: 'daily',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/guides`,
+      lastModified: new Date('2026-12-18T00:00:00Z'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/how-we-calculate`,
@@ -88,8 +95,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  // Editorial Guides (priority 0.85)
+  const guidePages: MetadataRoute.Sitemap = getAllGuideSlugs().map((slug) => ({
+    url: `${baseUrl}/guides/${slug}`,
+    lastModified: new Date('2026-12-18T00:00:00Z'),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
   return [
     ...staticPages,
+    ...guidePages,
     ...dimensionPages,
     ...howToPackPages,
     ...comparisonPages,

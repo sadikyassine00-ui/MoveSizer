@@ -231,27 +231,27 @@ export const DWELLINGS_DATA: Record<string, DwellingSEOConfig> = {
   '3-bedroom-home': {
     slug: '3-bedroom-home',
     name: '3-Bedroom Home',
-    title: 'What Size Moving Truck for a 3-Bedroom Home? (Cubic Feet & Calculator)',
+    title: 'What Size Moving Truck for a 3-Bedroom Townhome or Condo? (Calculator)',
     description:
-      'A 3-bedroom home typically requires a 20ft to 26ft moving truck (1,000–1,600 cu ft). View the recommended load layout and calculate your exact fit.',
+      'A 3-bedroom townhome, condo, or multi-level home typically needs a 20ft to 26ft truck (1,000 to 1,400 cu ft). Compare street access, load layout, and exact fit.',
     recommendedTruck: '20ft to 26ft Cargo Truck',
     truckId: '20ft',
     presetId: '3+_bed',
-    estimatedCuFt: 1100,
-    typicalRooms: '3 Bedrooms + Living, Dining, Office & Garage (3–4 Occupants)',
-    boxRange: '90 – 130 Boxes',
+    estimatedCuFt: 1080,
+    typicalRooms: '3 Bedrooms + Living, Dining & Home Office (3-4 Occupants)',
+    boxRange: '90 - 120 Boxes',
     keyFurniture: [
-      '1 King Bed & 2 Queen/Twin Beds',
-      'Sectional Sofa & Recliners',
-      '3 Dressers & 2 Desks',
-      'Full Dining Room Suite & Appliances',
+      '1 King Bed & 2 Queen/Full Beds',
+      'Sectional Sofa & Media Console',
+      '2-3 Dressers & Home Office Desk',
+      'Dining Table Set & Patio Seating',
     ],
     recommendationReason:
-      'A 20-foot truck provides 1,016 cu ft for standard 3-bedroom homes, while a 26-foot truck is recommended if you have a garage, basement, or heavy outdoor furniture.',
+      'A 20-foot truck (833 usable cu ft) handles most 3-bedroom townhomes and condos without garage storage while fitting tighter HOA streets, whereas a 26-foot truck is safer for multi-level homes with basements.',
     loadingTips: [
-      'Stand all mattresses along side rails secured with ratchet tie-down straps.',
-      'Sofas stand upright against the front bulkhead; heavy wooden dressers sit flat on the deck.',
-      'Fill Mom&apos;s Attic shelf with lightweight wardrobe boxes and fragile cartons.',
+      'Bring upstairs bedroom mattresses and dressers down first so heavy weight anchors forward of the rear axle.',
+      'Stand living room sofas vertically against the front bulkhead before loading hallway box tiers.',
+      'Use Mom\'s Attic shelf for wardrobe boxes, framed art, and lightweight upstairs closet cartons.',
     ],
     faq: [
       {

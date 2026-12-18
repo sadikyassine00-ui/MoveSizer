@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getDwellingConfig, getAllDwellingSlugs } from '@/lib/seo/dwellings';
+import { DWELLING_GUIDES } from '@/lib/seo/dwellingGuides';
 import { TRUCKS } from '@/lib/constants/trucks';
 import { AppShell } from '@/components/layout/AppShell';
 import { FooterInfoSection } from '@/components/layout/FooterInfoSection';
@@ -94,6 +95,8 @@ export default async function DwellingPage({ params }: Props) {
   if (!config) {
     notFound();
   }
+
+  const operationalGuide = DWELLING_GUIDES[dwelling];
 
   const truck = TRUCKS[config.truckId];
   const usableCuFt = Math.round(truck.volumeCuFt * 0.82);
@@ -259,6 +262,76 @@ export default async function DwellingPage({ params }: Props) {
               ))}
             </div>
           </div>
+
+          {/* Section 3B: Operational Guide (800-1200 words tailored to this dwelling) */}
+          {operationalGuide && (
+            <div className="space-y-8 pt-4 border-t border-[#1F242F]">
+              <div className="space-y-3">
+                <h2 className="text-xl font-bold text-white tracking-tight">
+                  {operationalGuide.introHeading}
+                </h2>
+                {operationalGuide.introParagraphs.map((p, idx) => (
+                  <p key={idx} className="text-sm text-zinc-300 leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </div>
+
+              {operationalGuide.sections.map((section, sIdx) => (
+                <div key={sIdx} className="space-y-3">
+                  <h3 className="text-base font-bold text-white">{section.heading}</h3>
+                  {section.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-300">
+                      {section.bullets.map((b, bIdx) => (
+                        <li key={bIdx} className="leading-relaxed">{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.table && (
+                    <div className="overflow-x-auto rounded-lg border border-[#1F242F] bg-[#111318] mt-3">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="border-b border-[#1F242F] bg-[#090A0C] text-zinc-400 uppercase text-[11px]">
+                            {section.table.headers.map((h) => (
+                              <th key={h} className="p-3 font-semibold">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#1F242F] text-zinc-300">
+                          {section.table.rows.map((row, rIdx) => (
+                            <tr key={rIdx}>
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className={cIdx === 0 ? 'p-3 font-semibold text-white' : 'p-3'}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              <div className="p-4 rounded-lg border border-[#1F242F] bg-[#111318] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-xs text-zinc-300">
+                  Want deeper packing checklists, bridge clearance tips, or rental fee breakdowns?
+                </p>
+                <Link
+                  href="/guides"
+                  className="shrink-0 text-xs font-semibold text-[#FF5500] hover:underline"
+                >
+                  Browse Moving Guides
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* Section 4: Crawlable Internal Links Mesh */}
           <div className="space-y-4 pt-4 border-t border-[#1F242F]">

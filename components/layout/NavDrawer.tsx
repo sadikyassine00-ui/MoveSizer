@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { DWELLING_SLUG_MAP } from '@/lib/constants/presets';
 import { TRUCKS, TRUCK_ORDER } from '@/lib/constants/trucks';
+import { MOVING_GUIDES } from '@/lib/seo/guides';
 
 interface NavDrawerProps {
   isOpen: boolean;
@@ -98,7 +99,39 @@ export function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
 
           {/* Scrollable Navigation Body */}
           <div className="flex-1 overflow-y-auto p-4 space-y-6 text-xs">
-            {/* 1. Dwelling Sizing Guides */}
+            {/* 1. Editorial Moving Guides */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-[#FF5500]" strokeWidth={1.5} />
+                  <span>Moving Guides</span>
+                </span>
+                <Link
+                  href="/guides"
+                  onClick={onClose}
+                  className="text-[#FF5500] hover:underline font-medium normal-case"
+                >
+                  View All
+                </Link>
+              </div>
+              <div className="space-y-1">
+                {MOVING_GUIDES.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/guides/${guide.slug}`}
+                    onClick={onClose}
+                    className="flex items-center justify-between p-2 rounded-md bg-[#090A0C] border border-[#1F242F] hover:border-zinc-500 hover:text-white transition-colors group"
+                  >
+                    <span className="font-medium text-zinc-300 group-hover:text-white truncate pr-2">
+                      {guide.title}
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-zinc-300 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Dwelling Sizing Guides */}
             <div className="space-y-2">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 <Home className="w-3.5 h-3.5 text-[#0066FF]" strokeWidth={1.5} />
