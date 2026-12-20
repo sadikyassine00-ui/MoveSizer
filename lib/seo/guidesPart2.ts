@@ -4,7 +4,7 @@ export const GUIDES_PART_2: MovingGuide[] = [
   {
     slug: 'moving-truck-clearance-mistakes',
     title: 'Common Moving Truck Clearance Mistakes: Low Bridges, Parking Garages, and Apartment Driveways',
-    metaTitle: 'Moving Truck Clearance Mistakes: Bridges, Garages & Driveways | TruckSizer',
+    metaTitle: 'Moving Truck Clearance Mistakes: Bridges, Garages & Driveways',
     metaDescription:
       'Avoid costly overhead roof damage and stuck trucks. Learn exterior heights for 10ft to 26ft trucks, low-bridge rules, garage traps, and driveway turning clearances.',
     category: 'Safety & Clearances',
@@ -87,7 +87,7 @@ export const GUIDES_PART_2: MovingGuide[] = [
   {
     slug: 'apartment-move-out-packing-checklist',
     title: 'Apartment Move-Out Packing Checklist and Box Count Estimator Guide',
-    metaTitle: 'Apartment Move-Out Packing Checklist & Box Estimator | TruckSizer',
+    metaTitle: 'Apartment Move-Out Packing Checklist & Box Estimator',
     metaDescription:
       'Complete apartment move-out packing timeline, exact box count formula by bedroom and occupant, supply checklist, and lease deposit protection steps.',
     category: 'Packing & Checklists',
@@ -160,7 +160,7 @@ export const GUIDES_PART_2: MovingGuide[] = [
   {
     slug: 'local-vs-long-distance-truck-rental-costs',
     title: 'Local vs Long-Distance Truck Rental Cost Breakdown and Mileage Trap Avoidance',
-    metaTitle: 'Local vs Long-Distance Truck Rental Costs & Mileage Traps | TruckSizer',
+    metaTitle: 'Local vs Long-Distance Truck Rental Costs & Mileage Traps',
     metaDescription:
       'Understand local per-mile fees vs one-way flat rates, fuel math, weekend peak surcharges, and how to avoid paying for an avoidable second trip.',
     category: 'Pricing & Budgets',

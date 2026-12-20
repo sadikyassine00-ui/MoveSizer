@@ -6,14 +6,14 @@ import { absoluteUrl } from '@/lib/siteUrl';
 import { GlobalFooter } from '@/components/layout/GlobalFooter';
 
 export const metadata: Metadata = {
-  title: 'Moving Truck Guides & Packing Checklists | TruckSizer',
+  title: 'Moving Truck Guides & Packing Checklists',
   description:
     'Practical moving truck guides covering room-by-room volume estimation, U-Haul vs Penske vs Budget dimensions and fees, loading order, bridge clearances, and packing checklists.',
   alternates: {
     canonical: absoluteUrl('/guides'),
   },
   openGraph: {
-    title: 'Moving Truck Guides & Packing Checklists | TruckSizer',
+    title: 'Moving Truck Guides & Packing Checklists',
     description:
       'Practical moving truck guides covering volume estimation, fleet comparisons, loading order, bridge clearances, and packing checklists.',
     url: absoluteUrl('/guides'),

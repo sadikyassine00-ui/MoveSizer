@@ -69,7 +69,7 @@ export default async function GuideDetailPage({ params }: Props) {
     url: canonicalUrl,
     author: {
       '@type': 'Organization',
-      name: 'TruckSizer',
+      name: 'TruckSizer Editorial Team',
       url: SITE_URL,
     },
     publisher: {
@@ -163,6 +163,10 @@ export default async function GuideDetailPage({ params }: Props) {
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
             {guide.title}
           </h1>
+
+          <p className="text-xs text-zinc-400">
+            By <span className="text-zinc-200 font-medium">TruckSizer Editorial Team</span>
+          </p>
 
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
             {guide.summary}

@@ -3,7 +3,6 @@ import { getAllDwellingSlugs } from '@/lib/seo/dwellings';
 import { getCanonicalDimensionSlugs } from '@/lib/seo/dimensions';
 import { getAllHowToPackSlugs } from '@/lib/seo/howToPack';
 import { getCanonicalComparisonSlugs } from '@/lib/seo/comparisons';
-import { KNOWN_FIT_SLUGS } from '@/lib/seo/fitSlugs';
 import { getAllGuideSlugs } from '@/lib/seo/guides';
 import { SITE_URL, absoluteUrl } from '@/lib/siteUrl';
 
@@ -87,14 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Single item fit guides: priority 0.75
-  const fitPages: MetadataRoute.Sitemap = KNOWN_FIT_SLUGS.map((slug, idx) => ({
-    url: `${baseUrl}/will-it-fit/${slug}`,
-    lastModified: new Date(Date.UTC(2026, 7, 20 + (idx % 10))),
-    changeFrequency: 'monthly',
-    priority: 0.75,
-  }));
-
   // Editorial Guides (priority 0.85)
   const guidePages: MetadataRoute.Sitemap = getAllGuideSlugs().map((slug) => ({
     url: `${baseUrl}/guides/${slug}`,
@@ -110,6 +101,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...howToPackPages,
     ...comparisonPages,
     ...dwellingPages,
-    ...fitPages,
   ];
 }

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
   getComparisonSpec,
-  getAllComparisonSlugs,
+  getCanonicalComparisonSlugs,
 } from '@/lib/seo/comparisons';
 import { UsableSpecsCompareSection } from '@/components/truck/UsableSpecsCompareSection';
 import { CompareVisualizerToggle } from '@/components/truck/CompareVisualizerToggle';
@@ -36,7 +36,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getAllComparisonSlugs().map((slug) => ({
+  return getCanonicalComparisonSlugs().map((slug) => ({
     slug,
   }));
 }

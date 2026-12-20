@@ -49,8 +49,8 @@ export default function MovingLaborBookingBox({
       truck_size: truckLabel,
     });
 
-    // Generate affiliate referral destination (HireAHelper / MovingHelp gateway)
-    const referralUrl = `https://www.hireahelper.com/movers/?zip=${cleanZip}&crew_size=${helpers}&hours=${hours}&ref=trucksizer`;
+    // Open local moving labor search destination
+    const referralUrl = `https://www.hireahelper.com/movers/?zip=${cleanZip}&crew_size=${helpers}&hours=${hours}`;
 
     // Open booking partner in new tab
     setTimeout(() => {

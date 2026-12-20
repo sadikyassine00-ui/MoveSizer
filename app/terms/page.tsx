@@ -5,13 +5,13 @@ import { absoluteUrl } from '@/lib/siteUrl';
 import { GlobalFooter } from '@/components/layout/GlobalFooter';
 
 export const metadata: Metadata = {
-  title: 'Terms of Use | TruckSizer',
+  title: 'Terms of Use',
   description: 'Terms of Use and estimation disclaimer for the TruckSizer volumetric moving calculator.',
   alternates: {
     canonical: absoluteUrl('/terms'),
   },
   openGraph: {
-    title: 'Terms of Use | TruckSizer',
+    title: 'Terms of Use',
     description: 'Terms of Use and estimation disclaimer for the TruckSizer volumetric moving calculator.',
     url: absoluteUrl('/terms'),
     type: 'website',

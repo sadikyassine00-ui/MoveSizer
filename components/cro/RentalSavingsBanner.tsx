@@ -44,23 +44,23 @@ export default function RentalSavingsBanner({
 
         <div className="flex items-center gap-2 shrink-0 pt-1 sm:pt-0">
           <a
-            href="https://www.budgettruck.com/?ref=trucksizer"
+            href="https://www.budgettruck.com"
             target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
+            rel="noopener noreferrer"
             onClick={() => handleClick('Budget')}
             className="px-3 py-1.5 rounded-lg bg-[#181B22] hover:bg-[#202530] border border-[#2E3545] text-xs font-semibold text-white flex items-center gap-1 transition-colors"
           >
-            <span>Budget 20% Off</span>
+            <span>Budget Rates</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981]" />
           </a>
           <a
-            href="https://www.pensketruckrental.com/?ref=trucksizer"
+            href="https://www.pensketruckrental.com"
             target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
+            rel="noopener noreferrer"
             onClick={() => handleClick('Penske')}
             className="px-3.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#0EA271] text-black text-xs font-bold flex items-center gap-1 transition-all shadow-md shadow-[#10B981]/20"
           >
-            <span>Check Promo Rates</span>
+            <span>Check Rates</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>

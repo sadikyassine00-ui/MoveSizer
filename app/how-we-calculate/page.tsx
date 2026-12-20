@@ -7,14 +7,14 @@ import { GlobalFooter } from '@/components/layout/GlobalFooter';
 const baseUrl = SITE_URL;
 
 export const metadata: Metadata = {
-  title: 'How We Calculate Moving Truck Volume & Fit | TruckSizer',
+  title: 'How We Calculate Moving Truck Volume & Fit',
   description:
     'Engineering methodology behind TruckSizer volumetric calculations, box density multipliers, and 18% real-world packing inefficiency buffers.',
   alternates: {
     canonical: absoluteUrl('/how-we-calculate'),
   },
   openGraph: {
-    title: 'How We Calculate Moving Truck Volume & Fit | TruckSizer',
+    title: 'How We Calculate Moving Truck Volume & Fit',
     description:
       'Engineering methodology behind TruckSizer volumetric calculations, box density multipliers, and 18% real-world packing inefficiency buffers.',
     url: absoluteUrl('/how-we-calculate'),
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How We Calculate Moving Truck Volume & Fit | TruckSizer',
+    title: 'How We Calculate Moving Truck Volume & Fit',
     description:
       'Engineering methodology behind TruckSizer volumetric calculations and 18% packing inefficiency safety buffers.',
   },

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
   getDimensionSpec,
-  getAllDimensionSlugs,
+  getCanonicalDimensionSlugs,
 } from '@/lib/seo/dimensions';
 import { TRUCKS } from '@/lib/constants/trucks';
 import LazyVisualizer from '@/components/visualizer/LazyVisualizer';
@@ -38,7 +38,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getAllDimensionSlugs().map((slug) => ({
+  return getCanonicalDimensionSlugs().map((slug) => ({
     slug,
   }));
 }

@@ -4,7 +4,7 @@ export const GUIDES_PART_1: MovingGuide[] = [
   {
     slug: 'estimate-moving-truck-size',
     title: 'How to Estimate Moving Truck Size Accurately by Room Count and Furniture Volume',
-    metaTitle: 'How to Estimate Moving Truck Size by Room Count & Volume | TruckSizer',
+    metaTitle: 'How to Estimate Moving Truck Size by Room Count & Volume',
     metaDescription:
       'Learn how to calculate moving truck size by room count, furniture cubic feet, and an 18% packing buffer so you avoid moving-day overflow.',
     category: 'Sizing & Volume',
@@ -88,7 +88,7 @@ export const GUIDES_PART_1: MovingGuide[] = [
   {
     slug: 'uhaul-vs-penske-vs-budget-dimensions-fees',
     title: 'U-Haul vs Penske vs Budget: Interior Dimensions, Ramp Heights, and Hidden Rental Fees Compared',
-    metaTitle: 'U-Haul vs Penske vs Budget Dimensions, Ramps & Fees | TruckSizer',
+    metaTitle: 'U-Haul vs Penske vs Budget Dimensions, Ramps & Fees',
     metaDescription:
       'Compare U-Haul, Penske, and Budget moving truck interior dimensions, deck heights, Mom\'s Attic storage, mileage rates, and hidden rental fees.',
     category: 'Fleet Comparison',
@@ -173,7 +173,7 @@ export const GUIDES_PART_1: MovingGuide[] = [
   {
     slug: 'how-to-load-a-moving-truck',
     title: 'How to Load a Moving Truck to Protect Fragile Furniture and Maximize Vertical Cubic Feet',
-    metaTitle: 'How to Load a Moving Truck: 4-Phase Vertical Stacking Guide | TruckSizer',
+    metaTitle: 'How to Load a Moving Truck: 4-Phase Vertical Stacking Guide',
     metaDescription:
       'Step-by-step guide to loading a moving truck: weight distribution, strapping mattresses, protecting fragile wood furniture, and building floor-to-ceiling box tiers.',
     category: 'Loading & Packing',

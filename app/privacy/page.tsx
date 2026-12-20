@@ -5,14 +5,14 @@ import { absoluteUrl } from '@/lib/siteUrl';
 import { GlobalFooter } from '@/components/layout/GlobalFooter';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | TruckSizer',
+  title: 'Privacy Policy',
   description:
     'Privacy Policy for TruckSizer covering lead data, Google AdSense advertising cookies, Google Analytics, Google Search Console telemetry, Microsoft Clarity, and user privacy rights.',
   alternates: {
     canonical: absoluteUrl('/privacy'),
   },
   openGraph: {
-    title: 'Privacy Policy | TruckSizer',
+    title: 'Privacy Policy',
     description:
       'Privacy Policy for TruckSizer covering lead data, Google AdSense advertising cookies, analytics telemetry, and user privacy rights.',
     url: absoluteUrl('/privacy'),

@@ -19,7 +19,7 @@ const siteUrl = 'https://trucksizer.com';
 export const metadata: Metadata = {
   metadataBase: new URL('https://trucksizer.com'),
   title: {
-    default: 'TruckSizer — Moving Truck Cargo Fit & Sizing Engine',
+    default: 'TruckSizer: Moving Truck Cargo Fit & Sizing Engine',
     template: '%s | TruckSizer',
   },
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     shortcut: ['/favicon.ico'],
   },
   openGraph: {
-    title: 'TruckSizer — Moving Truck Cargo Fit & Sizing Engine',
+    title: 'TruckSizer: Moving Truck Cargo Fit & Sizing Engine',
     description:
       'Interactive 2.5D isometric load visualizer and volumetric sizing calculator for moving trucks.',
     url: siteUrl,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TruckSizer — Moving Truck Cargo Fit & Sizing Engine',
+    title: 'TruckSizer: Moving Truck Cargo Fit & Sizing Engine',
     description:
       'Interactive 2.5D isometric load visualizer and volumetric sizing calculator for moving trucks.',
   },
